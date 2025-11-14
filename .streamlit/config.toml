@@ -1,0 +1,10 @@
+[theme]
+base = "dark"
+primaryColor = "#8e8e93"           # muted gray accent
+backgroundColor = "#0f1115"        # near-black
+secondaryBackgroundColor = "#1a1b1e" # dark panel gray
+textColor = "#e5e7eb"             # light gray text
+font = "sans serif"
+
+[server]
+runOnSave = true

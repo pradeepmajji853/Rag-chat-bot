@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "Run Streamlit app",
+			"command": "source .venv/bin/activate && export OPENAI_API_KEY=\"${OPENAI_API_KEY}\" && streamlit run RAG-CHAT-APP/app.py --server.fileWatcherType=none",
+			"group": "build",
+			"isBackground": true
+		}
+	]
+}
