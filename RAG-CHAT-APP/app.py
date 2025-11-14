@@ -503,7 +503,7 @@ if active.get("summary"):
 # Chat history with improved feedback buttons
 for i, msg in enumerate(active["chat"]):
     avatar = "U" if msg["role"] == "user" else "AI"
-    with st.chat_message("user" if msg["role"] == "user" else "assistant", avatar=avatar):
+    with st.chat_message("user" if msg["role"] == "user" else "assistant"):
         if msg.get("time"):
             st.markdown(f"<div class='msg-time'>{msg['time']}</div>", unsafe_allow_html=True)
         st.markdown(msg["content"])
@@ -527,7 +527,7 @@ if prompt:
     now = datetime.now().strftime("%H:%M")
     active["chat"].append({"role": "user", "content": prompt, "time": now})
     st.session_state.last_question[st.session_state.active_idx] = prompt
-    with st.chat_message("assistant", avatar="AI"):
+    with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
             result = active["agent"].invoke({"question": prompt})
             answer = result.get("response", "No response.")
@@ -540,7 +540,7 @@ last_q = st.session_state.last_question.get(st.session_state.active_idx)
 if last_q and any(m["role"] == "assistant" for m in active["chat"]):
     if st.button("Regenerate response", key=f"regen_{st.session_state.active_idx}"):
         last_ai_idx = max(idx for idx, m in enumerate(active["chat"]) if m["role"] == "assistant")
-        with st.chat_message("assistant", avatar="AI"):
+        with st.chat_message("assistant"):
             with st.spinner("Regenerating..."):
                 result = active["agent"].invoke({"question": last_q})
                 new_answer = result.get("response", "No response.")
